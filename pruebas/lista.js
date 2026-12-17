@@ -1,0 +1,11 @@
+const { assert, prueba } = require("./ayudante");
+const Nodo = require("../src/estructuras/Nodo");
+const Lista = require("../src/estructuras/ListaEnlazada");
+let fallas = 0;
+const ejecutar = (n, f) => { if (!prueba(n, f)) fallas++; };
+ejecutar("Nodo almacena dato y enlace", () => { const a = new Nodo(1), b = new Nodo(2); a.siguiente = b; assert.strictEqual(a.siguiente.dato, 2); });
+ejecutar("Lista agrega al inicio y final", () => { const l = new Lista(); l.agregarInicio(2); l.agregarInicio(1); l.agregarFinal(3); assert.deepStrictEqual(l.imprimir(), [1,2,3]); assert.strictEqual(l.verPrimero(),1); assert.strictEqual(l.verUltimo(),3); });
+ejecutar("Lista busca, inserta y elimina", () => { const l = new Lista(); l.agregarFinal(1); l.agregarFinal(3); assert.strictEqual(l.buscar(x=>x===3),3); assert.strictEqual(l.insertarDespues(x=>x===1,2),true); assert.strictEqual(l.eliminar(x=>x===2),2); assert.deepStrictEqual(l.imprimir(),[1,3]); });
+ejecutar("Lista controla vacía y cola al eliminar último", () => { const l = new Lista(); assert.strictEqual(l.eliminar(()=>true),null); l.agregarFinal(1); l.eliminar(x=>x===1); assert.strictEqual(l.estaVacia(),true); assert.strictEqual(l.verUltimo(),null); });
+ejecutar("Recorridos recursivos coinciden con iterativos", () => { const l = new Lista(); [2,3,4].forEach(n=>l.agregarFinal({costo:n})); assert.strictEqual(l.tamanioRecursivo(),l.tamanio()); assert.strictEqual(l.costoTotalRecursivo(),9); assert.deepStrictEqual(l.imprimirAlReves().map(x=>x.costo),[4,3,2]); assert.strictEqual(l.buscarRecursivo(x=>x.costo===3).costo,3); });
+if (fallas) process.exitCode = 1;

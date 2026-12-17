@@ -1,0 +1,14 @@
+const Cola = require("../src/estructuras/Cola");
+const N = 100000;
+console.log(`Comparación con ${N.toLocaleString("es-CO")} elementos`);
+console.time("Cola enlazada: encolar + desencolar");
+const cola = new Cola();
+for(let i=0;i<N;i++) cola.encolar(i);
+while(!cola.estaVacia()) cola.desencolar();
+console.timeEnd("Cola enlazada: encolar + desencolar");
+console.time("Arreglo: push + shift");
+const arreglo=[];
+for(let i=0;i<N;i++) arreglo.push(i);
+while(arreglo.length) arreglo.shift();
+console.timeEnd("Arreglo: push + shift");
+console.log("Los tiempos dependen del equipo y de la versión de Node.js; la cola enlazada mantiene O(1) por operación.");

@@ -1,0 +1,18 @@
+{
+  "name": "patitas-motor",
+  "version": "1.0.0",
+  "description": "Sistema académico de gestión veterinaria con estructuras de datos implementadas manualmente.",
+  "main": "demo.js",
+  "scripts": {
+    "demo": "node demo.js",
+    "test": "node pruebas/todo.js",
+    "test:cola": "node pruebas/cola.js",
+    "test:pila": "node pruebas/pila.js",
+    "test:lista": "node pruebas/lista.js",
+    "test:recepcion": "node pruebas/recepcion.js",
+    "benchmark:cola": "node benchmarks/cola.js",
+    "benchmark:recursividad": "node benchmarks/recursividad.js"
+  },
+  "engines": { "node": ">=16" },
+  "license": "MIT"
+}
